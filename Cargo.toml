@@ -1,0 +1,10 @@
+[package]
+name = "traceforge"
+version = "0.1.0"
+edition = "2021"
+description = "A zero-dependency HTTP access-log analyzer"
+license = "MIT"
+
+[[bin]]
+name = "traceforge"
+path = "src/main.rs"
