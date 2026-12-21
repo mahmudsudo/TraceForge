@@ -50,7 +50,7 @@ Run all parser and aggregation tests with `cargo test`. The suite covers valid p
 
 ## AI tool use
 
-ChatGPT assisted with implementation planning, code drafting, and test design. The entrant reviewed the implementation and is responsible for understanding and explaining the code. No external AI service or network connection is required at runtime.
+ChatGPT assisted with implementation planning, code drafting, and test design. The entrant is responsible for reviewing, understanding and explaining every part of the submitted code. No external AI service or network connection is required at runtime.
 
 ## License
 
