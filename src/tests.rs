@@ -28,4 +28,5 @@ fn aggregates_and_counts_bad_lines() {
 fn percentile_handles_empty_and_single_values() {
     assert_eq!(percentile(&[], 0.95), None);
     assert_eq!(percentile(&[12.0], 0.95), Some(12.0));
+    assert_eq!(percentile(&[10.0, 20.0], 0.50), Some(10.0));
 }
