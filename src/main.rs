@@ -33,7 +33,8 @@ fn percentile(values: &[f64], p: f64) -> Option<f64> {
     if values.is_empty() { return None; }
     let mut sorted = values.to_vec();
     sorted.sort_by(f64::total_cmp);
-    Some(sorted[((sorted.len() - 1) as f64 * p).ceil() as usize])
+    let index = ((sorted.len() as f64 * p).ceil() as usize).saturating_sub(1);
+    Some(sorted[index.min(sorted.len() - 1)])
 }
 
 fn analyze<R: BufRead>(reader: R) -> Stats {
