@@ -21,11 +21,24 @@ fn parse_line(line: &str) -> Option<(String, u16, Option<f64>, Option<String>)> 
     if tail.len() < 2 { return None; }
     let status: u16 = tail[0].parse().ok()?;
     let latency = tail.get(2).and_then(|v| v.parse::<f64>().ok()).filter(|v| v.is_finite() && *v >= 0.0);
-    let timestamp = line[..start].split_whitespace().last().and_then(|v| {
-        let clean = v.trim_start_matches('[').trim_end_matches(']');
-        let parts: Vec<_> = clean.split(':').collect();
-        if parts.len() < 2 { None } else { Some(format!("{}:{}", parts[0], parts[1])) }
-    });
+    // The timestamp is bracketed and contains spaces (date + timezone), so
+    // taking the last whitespace-delimited token loses the actual date/hour.
+    let timestamp = line[..start]
+        .rfind('[')
+        .and_then(|open| {
+            line[open + 1..start]
+                .find(']')
+                .map(|close| &line[open + 1..open + 1 + close])
+        })
+        .and_then(|value| {
+            let mut parts = value.split(':');
+            let date = parts.next()?;
+            let hour = parts.next()?;
+            if date.is_empty() || hour.len() != 2 || !hour.chars().all(|c| c.is_ascii_digit()) {
+                return None;
+            }
+            Some(format!("{date}:{hour}"))
+        });
     Some((route.to_string(), status, latency, timestamp))
 }
 
